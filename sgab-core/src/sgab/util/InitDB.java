@@ -24,7 +24,7 @@ public class InitDB {
         manterAssunto.cadastrar(new Assunto("Projeto de Algoritmos"));
         manterAssunto.cadastrar(new Assunto("Compiladores"));
         manterAssunto.cadastrar(new Assunto("Teoria da Computação"));
-        manterAssunto.cadastrar(new Assunto("Java"));        
+        manterAssunto.cadastrar(new Assunto("Java"));
         manterAssunto.cadastrar(new Assunto("Redes de Computadores"));
     }
 
@@ -51,15 +51,15 @@ public class InitDB {
         Biblioteca biblioteca = new Biblioteca("Biblioteca Campus I");
         biblioteca.setUnidadeOrganizacional(uOrgDAO.pesquisarPorNome("Campus Nova Suíça"));
         manterBiblioteca.cadastrar(biblioteca);
-        
+
         biblioteca = new Biblioteca("Biblioteca Campus II");
         biblioteca.setUnidadeOrganizacional(uOrgDAO.pesquisarPorNome("Campus Nova Gameleira"));
         manterBiblioteca.cadastrar(biblioteca);
-        
+
         biblioteca = new Biblioteca("Biblioteca Unidade Contagem");
         biblioteca.setUnidadeOrganizacional(uOrgDAO.pesquisarPorNome("Unidade Contagem"));
         manterBiblioteca.cadastrar(biblioteca);
-        
+
         biblioteca = new Biblioteca("Biblioteca Leopoldina");
         biblioteca.setUnidadeOrganizacional(uOrgDAO.pesquisarPorNome("Unidade Leopoldina"));
         manterBiblioteca.cadastrar(biblioteca);
@@ -79,7 +79,7 @@ public class InitDB {
         fornecedor.setCep(31123321L);
         fornecedor.setTelefone(553133196800L);
         manterFornecedor.cadastrar(fornecedor);
-        
+
         fornecedor = new Fornecedor(234567L);
         fornecedor.setNomeFornecedor("Editora LTC");
         fornecedor.setEmail("representante@ltc.com.br");
@@ -87,16 +87,16 @@ public class InitDB {
         fornecedor.setCep(30535610L);
         fornecedor.setTelefone(551144443333L);
         manterFornecedor.cadastrar(fornecedor);
-        
+
     }
 
     private static void cadastrarObra() {
         GestaoObras manterObra = new GestaoObras();
-        GestaoAutor manterAutor = new GestaoAutor();        
+        GestaoAutor manterAutor = new GestaoAutor();
         GestaoAssuntoService manterAssunto = new GestaoAssuntoService();
         List<Autor> autores;
         List<Assunto> assuntos;
-        
+
         Obra obra = new Obra("Algoritmos - Teoria e Prática");
         obra.setCategoria("Livro");
         obra.setNota("Apresenta um texto abrangente sobre o moderno estudo de "
@@ -109,24 +109,24 @@ public class InitDB {
         obra.setCidadeEditora("Rio de Janeiro");
         obra.setEdicao(3);
         obra.setVolume(1);
-        
+
         autores = new ArrayList<>();
         autores.add(manterAutor.pesquisarNome("Thomas H. Cormen"));
         obra.setAutor(autores);
-        
+
         assuntos = new ArrayList<>();
         assuntos.add(manterAssunto.pesquisarAssunto("Algoritmos"));
         assuntos.add(manterAssunto.pesquisarAssunto("Estruturas de Dados"));
         assuntos.add(manterAssunto.pesquisarAssunto("Projeto de Algoritmos"));
         obra.setAssunto(assuntos);
-        
+
         manterObra.cadastrarObra(obra);
     }
 
     private static void cadastrarPessoa() {
         GestaoPessoasService manterPessoa = new GestaoPessoasService();
         Pessoa pessoa;
-        
+
         pessoa = new Pessoa("sauro", 12345678912L);
         pessoa.setNome("Jose da Silva Sauro");
         pessoa.setEmail("sauro@gmail.com");
@@ -134,35 +134,35 @@ public class InitDB {
         pessoa.setTipo(UsuarioTipo.LEITOR);
         pessoa.setTipo(UsuarioTipo.GESTOR);
         manterPessoa.cadastrar(pessoa);
-        
+
         pessoa = new Pessoa("quatro", 23456789012L);
         pessoa.setNome("Um Dois Tres de Oliveira Quatro");
         pessoa.setEmail("quatro@gmail.com");
         pessoa.setSenha("Oliveira1!");
         pessoa.setTipo(UsuarioTipo.ADMINISTRADOR);
         manterPessoa.cadastrar(pessoa);
-        
+
     }
-    
+
     private static void cadastrarUnidadeOrganizacional() {
         GestaoUnidadeOrganizacionalService uOrgService = new GestaoUnidadeOrganizacionalService();
 
-        uOrgService.cadastrar(new UnidadeOrganizacional("Campus Nova Suíça", 
+        uOrgService.cadastrar(new UnidadeOrganizacional("Campus Nova Suíça",
                 "Av. Amazonas, 5253 - Nova Suíça, Belo Horizonte/MG"));
-        uOrgService.cadastrar(new UnidadeOrganizacional("Campus Nova Gameleira", 
+        uOrgService.cadastrar(new UnidadeOrganizacional("Campus Nova Gameleira",
                 "Av. Amazonas, 7675 - Nova Gameleira, Belo Horizonte/MG"));
-        uOrgService.cadastrar(new UnidadeOrganizacional("Unidade Contagem", 
+        uOrgService.cadastrar(new UnidadeOrganizacional("Unidade Contagem",
                 "Alameda das Perdizes, 61 - Bairro Cabral, Contagem/MG"));
-        uOrgService.cadastrar(new UnidadeOrganizacional("Unidade Leopoldina", 
+        uOrgService.cadastrar(new UnidadeOrganizacional("Unidade Leopoldina",
                 "Rua José Peres, 558 - Centro, Leopoldina/MG"));
-        uOrgService.cadastrar(new UnidadeOrganizacional("Unidade Varginha", 
+        uOrgService.cadastrar(new UnidadeOrganizacional("Unidade Varginha",
                 "Av. dos Imigrantes, 1000 - Varginha/MG"));
     }
-    
+
     public static void init() {
         if (initAccess)
             return;
-        
+
         InitDB.cadastrarAssunto();
         InitDB.cadastrarAutor();
         InitDB.cadastrarUnidadeOrganizacional();
@@ -170,8 +170,31 @@ public class InitDB {
         InitDB.cadastrarFornecedor();
         InitDB.cadastrarObra();
         InitDB.cadastrarPessoa();
-        
+
         initAccess = true;
     }
-    
+
 }
+
+/*
+ * Comentários de code review:
+ * - O InitDB mistura criação de dados (seed) com lógica de negócio (usa
+ * serviços diretamente).
+ * Sugestão: mover os dados de seed para arquivos de configuração (JSON/SQL) e
+ * criar um
+ * componente separado responsável por ler esses arquivos e popular a base. Isso
+ * facilita
+ * manutenção e evita acoplamento a códigos específicos da aplicação.
+ * - Uso de chamadas diretas a serviços em blocos estáticos pode dificultar
+ * testes.
+ * Considere aplicar um padrão de Builder ou SeedLoader injetável para controlar
+ * a criação
+ * de dados durante testes e migrações.
+ * - Alguns valores (por exemplo CPFs, emails, telefones) estão hardcoded; para
+ * ambientes de
+ * produção/dev/Teste, usar profiles/variáveis de ambiente/fixtures apropriados.
+ * - Falta tratamento de exceções: se uma inserção falhar, o init pode deixar o
+ * sistema em estado
+ * inconsistente. Recomenda-se executar em transação ou aplicar
+ * rollback/handling.
+ */
